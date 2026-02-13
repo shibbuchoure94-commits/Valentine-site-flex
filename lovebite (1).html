@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title></title>
+</head>
+
+<body>
+ 
+</body>
+
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special For You ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f0f1a;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:40px 20px;
+min-height:100vh;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff1e4d;
+}
+
+input, textarea{
+width:90%;
+max-width:400px;
+padding:10px;
+margin:10px;
+border-radius:10px;
+border:none;
+}
+
+.loveBtn{
+font-size:30px;
+cursor:pointer;
+margin-top:40px;
+}
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="page" id="lockPage" style="display:block;">
+<h2>Enter Password 🔐</h2>
+<input type="password" id="pass" placeholder="Enter Password">
+<br>
+<button onclick="checkPass()">Unlock ❤️</button>
+<p id="wrong" style="color:red;"></p>
+</div>
+
+<!-- PAGE 1 LOVE LETTER -->
+<div class="page" id="page1">
+<h2>For You ❤️</h2>
+<p>
+Manshi 💖  
+Jab se tum meri life me aayi ho na,  
+sab kuch special ho gaya hai.  
+Tumhari smile meri duniya hai,  
+aur tumhara saath meri khushi ❤️  
+
+Main bas itna kehna chahta hoon —  
+tum meri life ka sabse pyara hissa ho.
+</p>
+<div class="loveBtn" onclick="nextPage(2)">❤️</div>
+</div>
+
+<!-- PAGE 2 QUOTES -->
+<div class="page" id="page2">
+<h2>Lovely Quotes ✨</h2>
+<p>“Teri muskaan meri sabse badi taqat hai.”</p>
+<p>“Tum ho to sab kuch perfect lagta hai.”</p>
+<p>“Dil sirf tumhara naam leta hai.”</p>
+<p>“Har din tumhare saath Valentine jaisa lagta hai.”</p>
+<div class="loveBtn" onclick="nextPage(3)">💖</div>
+</div>
+
+<!-- PAGE 3 SHAYARI -->
+<div class="page" id="page3">
+<h2>Pyari Shayari 🌹</h2>
+<p>1️⃣ तुम्हारी मुस्कान मेरी पहचान बन गई है ❤️</p>
+<p>2️⃣ तेरे बिना हर खुशी अधूरी लगती है 💕</p>
+<p>3️⃣ तू साथ हो तो हर मौसम हसीन है 🌸</p>
+<p>4️⃣ तेरी यादें मेरी सबसे बड़ी दौलत हैं 💫</p>
+<p>5️⃣ तू है तो मेरी दुनिया मुकम्मल है 💖</p>
+<div class="loveBtn" onclick="nextPage(4)">💘</div>
+</div>
+
+<!-- PAGE 4 MEMORY TEXT PAGE -->
+<div class="page" id="page4">
+<h2>Our Beautiful Journey ✨</h2>
+<p>
+Har moment jo humne saath spend kiya hai,  
+wo meri life ke sabse precious moments hain.  
+Chahe hasi ho ya thodi si nok-jhok,  
+sab kuch mere liye special hai 💕
+</p>
+<div class="loveBtn" onclick="nextPage(5)">💍</div>
+</div>
+
+<!-- PAGE 5 PROPOSAL + MAIL -->
+<div class="page" id="page5">
+<h2>My Final Question 💍</h2>
+<p>
+Manshi ❤️  
+Kya tum meri zindagi ka hamesha ke liye hissa banogi?  
+Kya tum mere saath poori life chalogi? 💖
+</p>
+
+<form action="https://formsubmit.co/shibbuchoure94@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+
+<input type="text" name="name" placeholder="Your Name" required>
+<br>
+<textarea name="message" placeholder="Apna reply likho 💌" required></textarea>
+<br>
+<button type="submit">Send Reply ❤️</button>
+</form>
+
+</div>
+
+<script>
+function checkPass(){
+var p=document.getElementById("pass").value;
+if(p==="15nov"){
+document.getElementById("lockPage").style.display="none";
+document.getElementById("page1").style.display="block";
+createHearts();
+}else{
+document.getElementById("wrong").innerText="Wrong Password!";
+}
+}
+
+function nextPage(num){
+var pages=document.getElementsByClassName("page");
+for(var i=0;i<pages.length;i++){
+pages[i].style.display="none";
+}
+document.getElementById("page"+num).style.display="block";
+}
+
+function createHearts(){
+setInterval(function(){
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+20+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+},500);
+}
+</script>
+
+</body>
+</html>
